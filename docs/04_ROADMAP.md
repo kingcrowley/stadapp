@@ -41,6 +41,10 @@ Reboot and app update leave the lock in place. While Stad's Accessibility servic
 Google Play forbids apps blocking their own uninstall, the Accessibility switch or Force stop (Accessibility API and Malware policies; see the 2.2 spec). So the Play build stays easy to turn off, and instead records when blocking was off while locked and shows it on Home ("While locked, blocking was off 2 times in the last 7 days").
 **Milestone:** locked, turn the service off for a few minutes and back on → Home shows when and for how long.
 
+### 2.4 — Tag invite (planned, lands before 2.3)
+Tags also carry a link to `https://stadapp.cc/tag` as their last record, so an iPhone tap opens a page about Stad. Android phones without Stad already go to the Play listing through the tag's Android Application Record. Spec: `docs/superpowers/specs/2026-12-01-slice2.4-tag-invite-design.md`.
+**Milestone:** a freshly paired tag still locks and unlocks with no link prompt; an iPhone tap opens the Stad page.
+
 ### 2.3 — Sneaky look
 Timed peek (default 5 min) with a cooldown (default 3 h), both configurable while unlocked.
 

@@ -10,7 +10,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - Checked locally behind the production CSP: axe finds no violations on any page at 1280px and 360px, no horizontal scroll, no requests outside the site, no CSP errors.
 - **Unit tests:** unchanged (no app code).
 
- — Blocking engine (PR #3, merged 2026-11-18)
+## Slice 1.2 — Blocking engine (PR #3, merged 2026-11-18)
 
 - While locked, opening a blocked app sends you home and shows Stad's block screen ("X is blocked by Stad. Tap your tag to unlock." + **Go to home screen**; debug builds point to the Unlock (debug) button). While unlocked nothing is blocked. A debug-only **Lock now / Unlock** button on Home stands in for NFC until 1.3.
 - `core/`: `BlockDecision` (locked + listed + not protected → block; never-confirmed protection → block nothing), `RelaunchGuard` (one block screen per burst of window events), `AccessibilityStatus` (parses the enabled-services setting, short and full forms), `LockState.fromStored`. Protected floor adds the system phone app and known emergency/safety apps.

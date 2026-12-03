@@ -16,6 +16,7 @@
 | Block screen | 1.2 | "X is blocked by Stad. Tap your tag to unlock." with the app's icon and **Go to home screen**; Back also goes home. Sneaky-look button in 2.3 |
 | Pair tag | 1.3 | Dialog: "Hold your tag to the back of the phone." → "Tag written. Tap it once more to check it." → "Tag paired." Errors for a tag that can't be written, a random-ID tag, a moved tag and a different second tag. Re-pairing replaces the old tag (unlocked only) |
 | Tap feedback | 1.3 | Tapping the paired tag anywhere: one buzz + "Locked" (with a warning if no apps are chosen or the blocking service is off), two buzzes + "Unlocked". Another tag: three buzzes + "That's not your Stad tag" |
+| Tag tapped by a phone without Stad | 1.3 / 2.4 | Android opens Stad's Play listing (the tag's Android Application Record; "not found" until Stad is published). An iPhone is expected to show its NFC notification for `stadapp.cc/tag`, a page that explains Stad and that the tap did nothing (pending a real iPhone check: iOS may only act on a link that is the first record) |
 | Settings | 2.3 | Sneaky look length and cooldown |
 | Onboarding | 3.1 | Explains the Accessibility permission (Play's prominent disclosure), NFC check, first pairing |
 
@@ -23,6 +24,7 @@
 
 - **Nothing about blocking can be changed while locked.** The block list, the paired tag, and the sneaky-look settings are read-only until you unlock. Otherwise "unlock" is just "edit the list".
 - **Only the paired tag unlocks.** Any other NFC tag is ignored (with a gentle "That's not your Stad tag" message).
+- **Household tags.** Anyone can pair the same tag on their own phone. Each phone keeps its own lock: a tap locks or unlocks only the phone that tapped it (2.4).
 - **Never blockable:** Stad itself, the launcher, the Phone/Dialer app, emergency services. A lock must never stop someone calling for help.
 - **Lost tag:** there is no in-app bypass. The documented recovery path is turning off Stad's Accessibility service in system settings, which stops blocking at once (from 2.2 the blocking history notes it). Stad stays locked until the tag is tapped, so to start over with a new tag, clear Stad's storage or reinstall it. Onboarding states this plainly.
 

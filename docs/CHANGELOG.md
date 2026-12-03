@@ -36,6 +36,14 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - Manifest: `NFC`, `VIBRATE`, NFC hardware required.
 - **Unit tests:** 114 (+49: `TagIdTest` 4, `TagActionTest` 5, `StadTagMimeTest` 3, `PairingCheckTest` 5, `PairingFlowTest` 12, `TagFeedbackTest` 7, `TapDebounceTest` 5, `TagRepositoryTest` 8).
 
+## Slice 3.0 — Website (PR #8, merged 2026-12-02)
+
+- `website/`: `index.html` (home: "Tap to stop.", phone and tag drawing, how it works, why Stad, FAQ), `privacy/index.html` (Privacy Policy: app collects nothing; website hosting logs kept 30 days; Accessibility Service use; Little Devil Development as developer and controller), `404.html`, `assets/site.css`, `assets/logo.svg` and `favicon.svg` (stop-octagon mark), Overpass latin 400/700/900 woff2 with `OFL.txt`.
+- Design: Poster layout, Road sign palette (#111 on #ffd200 / #ffe36b, #ffd200 on #111; all WCAG AA), Overpass. No JavaScript, no third-party requests, root-relative asset paths so extensionless keys work.
+- Android CI skips PRs and pushes that only touch `website/**`.
+- Checked locally behind the production CSP: axe finds no violations on any page at 1280px and 360px, no horizontal scroll, no requests outside the site, no CSP errors.
+- **Unit tests:** unchanged (no app code).
+
 ## Slice 1.2 — Blocking engine (PR #3, merged 2026-11-18)
 
 - While locked, opening a blocked app sends you home and shows Stad's block screen ("X is blocked by Stad. Tap your tag to unlock." + **Go to home screen**; debug builds point to the Unlock (debug) button). While unlocked nothing is blocked. A debug-only **Lock now / Unlock** button on Home stands in for NFC until 1.3.

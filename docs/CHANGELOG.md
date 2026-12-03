@@ -2,6 +2,14 @@
 
 Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 
+## Slice 2.4 — Tag invite (PR #7, in review)
+
+- So people in the same household can get Stad from the tag. Android phones without Stad already open the Play listing through the tag's Android Application Record (1.3; "not found" until Stad is published).
+- Tags gain a third, last record: a link to `https://stadapp.cc/tag` (`core/StadTagLink`). iPhones ignore AARs but open this link in Safari after their NFC notification. Android acts only on the first record and the AAR, so taps work exactly as before, with no App Link or `assetlinks.json`. Stad never reads the link; only the tag's UID changes the lock.
+- Pairing's read-back check now requires the exact current message (`NdefMessage.equals`), so a tag paired before 2.4 is upgraded by re-pairing it. Old tags keep working without the link.
+- `website/tag/index.html`: what Stad is, that the tap did nothing, "Coming soon to Google Play", sharing a tag at home, iPhone note. Uses the site's stylesheet; no scripts or cookies. Uploaded by hand as the bucket key `tag`.
+- **Unit tests:** 164 (+4: `StadTagLinkTest`).
+
 ## Slice 2.2 — Blocking history (PR #6, in review)
 
 - Replaces the planned "close the escape routes": Google Play forbids an app blocking its own uninstall, its Accessibility switch or Force stop, so Stad stays easy to turn off and instead keeps an honest record. A strict F-Droid build that closes the routes is a later idea.

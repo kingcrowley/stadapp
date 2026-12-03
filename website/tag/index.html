@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You tapped a Stad tag</title>
+  <meta name="description" content="This NFC tag belongs to someone's Stad, a free Android app that locks distracting apps until the same tag is tapped again.">
+  <link rel="canonical" href="https://stadapp.cc/tag">
+  <meta name="theme-color" content="#ffd200">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/overpass-latin-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <!--
+    Slice 2.4. Served at https://stadapp.cc/tag, the link written as the last record on every
+    Stad tag. Upload as the single bucket key "tag" with Content-Type "text/html; charset=utf-8";
+    /tag/ is a Cloudflare redirect to /tag. No scripts, no cookies, nothing about the tag or its
+    owner: the link is the same on every tag.
+    TODO(slice3.2-play-link): replace the "Coming soon" badge with the Play link once Stad is live.
+    TODO(slice3.2-fdroid-link): add the F-Droid link once Stad is listed there.
+  -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Stad home"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14.3 1h19.4L47 14.3v19.4L33.7 47H14.3L1 33.7V14.3Z" fill="#111"/><path d="M15.3 4.4h17.4l11 11v17.2l-11 11H15.3l-11-11V15.4Z" fill="none" stroke="#ffd200" stroke-width="1.6"/><path d="M20.2 19.8a6 6 0 0 1 0 8.4M23.1 16.9a10 10 0 0 1 0 14.2M25.9 14.1a14 14 0 0 1 0 19.8" fill="none" stroke="#ffd200" stroke-width="3.2" stroke-linecap="round"/><circle cx="15.5" cy="24" r="2.8" fill="#ffd200"/></svg><span>Stad</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap page">
+      <h1>You tapped a Stad tag.</h1>
+      <p class="lede">Someone uses this tag with Stad, a free Android app. They pick the apps that eat their day, tap the tag to lock them, and tap it again to get them back.</p>
+      <p>Tapping it did nothing to your phone. To use the tag yourself, install Stad.</p>
+      <div class="actions">
+        <p class="badge">Coming soon to Google Play</p>
+        <a class="btn btn-line" href="https://github.com/kingcrowley/stadapp">Source on GitHub</a>
+      </div>
+      <p class="note">Free and open source. Also planned for F-Droid.</p>
+
+      <h2>Sharing a tag at home</h2>
+      <p>You can pair this same tag on your own phone. Each phone keeps its own lock: a tap locks or unlocks only the phone that tapped it.</p>
+
+      <h2>On an iPhone?</h2>
+      <p>Stad is Android only. Your iPhone's Screen Time settings can limit apps instead.</p>
+
+      <p><a href="/">More about Stad</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>This page uses no cookies, scripts or analytics. The website keeps standard server logs, as the <a href="/privacy">privacy policy</a> explains.</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="https://github.com/kingcrowley/stadapp">Source code</a></li>
+        <li><a href="mailto:hello@stadapp.cc">hello@stadapp.cc</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

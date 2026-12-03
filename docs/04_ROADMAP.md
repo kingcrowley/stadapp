@@ -45,8 +45,11 @@ Timed peek (default 5 min) with a cooldown (default 3 h), both configurable whil
 
 ## Phase 3: Release
 
+### 3.0 — Website
+stadapp.cc as a small static site in `website/`: home page, privacy policy, 404, shared CSS, self-hosted Overpass font, octagon logo. No JavaScript, no third-party requests. Hosting (Scaleway bucket behind Cloudflare) is set up by hand and also serves 2.4's `/tag`.
+
 ### 3.1 — Onboarding and policy
-Permission onboarding, Play's prominent disclosure for the Accessibility API, privacy policy page on stadapp.cc, real launcher icon.
+Permission onboarding, Play's prominent disclosure for the Accessibility API, keep the stadapp.cc privacy policy (from 3.0) current, real launcher icon (can start from the 3.0 octagon mark).
 
 ### 3.2 — Ship it
 Play Console listing ("Stad: NFC App Blocker"), Accessibility declaration, mandatory closed test (12 testers for 14 days on a new personal account), production release, F-Droid submission.

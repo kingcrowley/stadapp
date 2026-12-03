@@ -2,8 +2,12 @@ name: Android CI
 
 on:
   pull_request:
+    paths-ignore:
+      - 'website/**'
   push:
     branches: [main]
+    paths-ignore:
+      - 'website/**'
 
 concurrency:
   group: android-ci-${{ github.ref }}

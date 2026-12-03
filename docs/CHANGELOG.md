@@ -7,7 +7,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - So people in the same household can get Stad from the tag. Android phones without Stad already open the Play listing through the tag's Android Application Record (1.3; "not found" until Stad is published).
 - Tags gain a third, last record: a link to `https://stadapp.cc/tag` (`core/StadTagLink`). iPhones ignore AARs; they are expected to open this link in Safari after their NFC notification (Apple's docs say iOS uses the first URI record anywhere in the message; to be confirmed on a real iPhone before merge). Android acts only on the first record and the AAR, so taps work exactly as before, with no App Link or `assetlinks.json`. Stad never reads the link; only the tag's UID changes the lock.
 - Pairing's read-back check now requires the exact current message (`NdefMessage.equals`), so a tag paired before 2.4 is upgraded by re-pairing it. Old tags keep working without the link.
-- `website/tag/index.html`: what Stad is, that the tap did nothing, "Coming soon to Google Play", sharing a tag at home, iPhone note. Uses the site's stylesheet; no scripts or cookies. Uploaded by hand as the bucket key `tag`.
+- `website/tag/index.html`: what Stad is, that the tap did nothing, "Coming soon to Google Play", sharing a tag at home, iPhone note. Uses the site's stylesheet; no scripts or cookies. Upload pending: David uploads it by hand as the bucket key `tag`.
 - A tag with between 68 and 86 bytes of NDEF space now can't be paired; no common Type 2 chip is in that range (Ultralight 46, NTAG213 137).
 - **Unit tests:** 164 (+4: `StadTagLinkTest`).
 

@@ -1,0 +1,117 @@
+/* stadapp.cc shared styles.
+   Palette "Road sign". Only these text/background pairs are used (WCAG 2.1 AA):
+     #111 on #ffd200  13.0:1   #111 on #ffe36b  14.8:1   #ffd200 on #111  13.0:1
+   Never put yellow text on a light background. */
+
+@font-face { font-family: Overpass; src: url("/assets/fonts/overpass-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Overpass; src: url("/assets/fonts/overpass-latin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: Overpass; src: url("/assets/fonts/overpass-latin-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+
+:root {
+  --yellow: #ffd200;
+  --pale: #ffe36b;
+  --ink: #111111;
+  --gutter: max(5vw, 16px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 17px/1.55 Overpass, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.band-dark :focus-visible { outline-color: var(--yellow); } /* guard for links added to the black band later */
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--yellow); padding: 10px 16px; z-index: 10; }
+.skip:focus { left: 16px; top: 16px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.section { padding-block: clamp(40px, 6vw, 88px); }
+
+/* Header and footer */
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 26px; letter-spacing: -0.02em; text-decoration: none; line-height: 1; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; font-size: 16px; }
+.site-nav a { text-decoration: none; display: inline-block; padding-block: 6px; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; }
+
+.site-footer { border-top: 2px solid var(--ink); font-size: 15px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 28px; }
+.site-footer p { margin: 0; max-width: 60ch; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; }
+
+/* Type */
+h1, h2, h3 { line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+h2 { font-weight: 900; font-size: clamp(28px, 4vw, 40px); margin-bottom: 28px; }
+h3 { font-weight: 700; font-size: 20px; margin: 8px 0 6px; }
+
+/* Home hero */
+.hero { padding-block: 8px clamp(40px, 6vw, 72px); }
+.hero h1 { font-weight: 900; font-size: clamp(56px, 13vw, 168px); letter-spacing: -0.035em; line-height: 0.95; }
+.lede { font-size: clamp(18px, 2.2vw, 21px); max-width: 36ch; margin: 20px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 2px 22px 0; border-radius: 999px; border: 2px solid var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; }
+.btn-solid { background: var(--ink); color: var(--yellow); }
+.badge { display: inline-flex; align-items: center; min-height: 48px; margin: 0; padding: 2px 4px 0; font-weight: 700; font-size: 16px; }
+.badge::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); margin-right: 10px; }
+.btn-line:hover { background: var(--ink); color: var(--yellow); }
+.note { font-size: 15px; margin: 12px 0 0; }
+
+/* Phone and tag stage */
+.stage { background: var(--pale); border-block: 2px solid var(--ink); }
+.stage .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: 24px; padding-top: 40px; }
+.stage p { font-weight: 700; font-size: 20px; line-height: 1.35; max-width: 20ch; margin: 0 0 40px; }
+.stage p:last-child { justify-self: end; text-align: right; }
+.stage svg { display: block; width: 100%; height: auto; }
+
+/* How it works */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font-weight: 900; font-size: 48px; line-height: 1; }
+.steps p, .features p, .faq p { margin: 0; }
+
+/* Features on black */
+.band-dark { background: var(--ink); color: var(--yellow); }
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin: 0; }
+.faq div { min-width: 0; }
+.faq dt { font-weight: 700; font-size: 19px; margin-bottom: 4px; }
+.faq dd { margin: 0; }
+
+/* Text pages (privacy, 404) */
+.page { max-width: 720px; padding-block: clamp(24px, 5vw, 64px) clamp(48px, 7vw, 96px); }
+.page h1 { font-weight: 900; font-size: clamp(40px, 7vw, 64px); margin-bottom: 16px; }
+.page h2 { font-size: 28px; margin: 48px 0 12px; }
+.page p, .page li { max-width: 68ch; }
+.page ul { padding-left: 22px; }
+.page li { margin-bottom: 8px; }
+.updated { font-size: 15px; }
+.table-scroll { overflow-x: auto; margin: 16px 0; }
+.page table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.page th, .page td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); }
+.page th { font-weight: 700; }
+
+@media (max-width: 860px) {
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .steps, .features, .faq { grid-template-columns: 1fr; }
+  .stage .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
+  .stage p, .stage p:last-child { justify-self: center; text-align: center; margin: 0; }
+  .stage svg { max-width: 300px; }
+  .stage p:first-child { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

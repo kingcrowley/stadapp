@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy Policy · Stad</title>
+  <meta name="description" content="How Stad and stadapp.cc handle your data: the app collects nothing, and the website keeps standard hosting logs for 30 days.">
+  <link rel="canonical" href="https://stadapp.cc/privacy">
+  <meta name="theme-color" content="#ffd200">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/overpass-latin-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Stad home"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14.3 1h19.4L47 14.3v19.4L33.7 47H14.3L1 33.7V14.3Z" fill="#111"/><path d="M15.3 4.4h17.4l11 11v17.2l-11 11H15.3l-11-11V15.4Z" fill="none" stroke="#ffd200" stroke-width="1.6"/><path d="M20.2 19.8a6 6 0 0 1 0 8.4M23.1 16.9a10 10 0 0 1 0 14.2M25.9 14.1a14 14 0 0 1 0 19.8" fill="none" stroke="#ffd200" stroke-width="3.2" stroke-linecap="round"/><circle cx="15.5" cy="24" r="2.8" fill="#ffd200"/></svg><span>Stad</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/privacy" aria-current="page">Privacy</a></li>
+          <li><a href="https://github.com/kingcrowley/stadapp">Source code</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="wrap page">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: 2 December 2026</p>
+      <!-- TODO(slice3.0-site): set the date to the day this goes live. The history rows describe slice 2.2 (PR #6); publish with a build that includes it. Add the stadapp.cc/tag link to "NFC tags" when slice 2.4 ships, and sneaky-look timings when 2.3 ships. -->
+
+      <h2>The short version</h2>
+      <p>This policy covers the Stad app for Android and the stadapp.cc website. Stad is made by Little Devil Development (<a href="https://lildevildev.com">lildevildev.com</a>) in Ireland.</p>
+      <p>The Stad app collects no personal data. It has no internet permission, so Stad itself sends nothing anywhere. There are no accounts, ads, analytics or tracking, and we share nothing with anyone. Google Play or F-Droid handle downloads and updates under their own privacy policies.</p>
+      <p>This website sets no cookies and runs no scripts or analytics. When you visit, its hosting providers process your IP address to deliver the page. See <a href="#website">This website</a> below.</p>
+
+      <h2>The Stad app</h2>
+      <p>Stad keeps only what it needs to work, on your phone:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td>The apps you chose to block</td><td>So Stad knows what to cover when locked</td></tr>
+            <tr><td>Whether Stad is locked or unlocked</td><td>So the lock survives a restart</td></tr>
+            <tr><td>An ID for your paired NFC tag</td><td>So only that tag can unlock</td></tr>
+            <tr><td>A history of when blocking was off while locked (the last 50 entries, kept until you clear it; Home shows the last 7 days)</td><td>So you can see if blocking was turned off or Stad was stopped</td></tr>
+            <tr><td>A few timestamps and flags, such as when blocking was last seen working and whether you said "Not now" to notifications</td><td>To keep that history accurate and avoid asking twice</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To build the history, Stad also reads Android's own record of when Stad was force-stopped.</p>
+      <p>All of this sits in Stad's private app storage, which other apps can't read. It is excluded from Android's cloud backup and device-to-device transfer, so it never leaves your phone. You can clear the history in the app while unlocked, and uninstalling Stad deletes everything.</p>
+      <p>Stad uses these Android permissions:</p>
+      <ul>
+        <li><strong>NFC</strong>, to read and write your Stad tag.</li>
+        <li><strong>Run at startup</strong>: after a restart or an update of Stad, it checks whether Stad is locked but blocking is off, and warns you if so.</li>
+        <li><strong>Notifications</strong>, for one warning: "Stad is locked, but blocking is off".</li>
+        <li><strong>Vibrate</strong>, to confirm tag taps and pairing.</li>
+      </ul>
+      <p>Android only lets Stad see the apps it declares. Stad can see apps that appear on your home screen, so you can pick them. It can also see your home screen, phone, messaging, settings and keyboard apps, so they are never blocked. It does not get a list of every app on your phone.</p>
+      <p>Stad doesn't use device admin. It never stops you turning off its service or uninstalling it.</p>
+
+      <h2>Why Stad uses the Accessibility Service</h2>
+      <p>Stad needs Android's Accessibility Service to block apps. It's the only way an app can tell which other app is on screen.</p>
+      <ul>
+        <li><strong>What it reads:</strong> only the name of the app and screen that has just opened (the package name and the screen's activity name). Stad's service has no access to screen content, and it ignores everything except that name.</li>
+        <li><strong>Why:</strong> if that app is on your block list and Stad is locked, Stad covers it.</li>
+        <li><strong>What it keeps:</strong> the most recent app name, in memory only. It's never written to storage, logged or sent anywhere.</li>
+        <li><strong>Your choice:</strong> Stad explains this and asks for your agreement before sending you to Android settings, and it never turns the service on by itself. You can turn it off at any time in Android settings.</li>
+      </ul>
+
+      <h2>NFC tags</h2>
+      <p>When you pair a tag, Stad reads the tag's built-in ID and writes a small message to it: a Stad marker and Stad's app ID. If a phone without Stad taps the tag, it may open its app store at Stad. Nothing about you is written to the tag.</p>
+
+      <h2 id="website">This website</h2>
+      <p>stadapp.cc is a set of plain pages with no cookies, scripts, forms, analytics, or embedded content from other sites. Its font is hosted on stadapp.cc itself.</p>
+      <p>Little Devil Development is the controller for this website. When you visit, two providers process your IP address, browser details and the page you asked for on our behalf, to deliver the site and protect it from abuse:</p>
+      <ul>
+        <li><strong>Cloudflare, Inc.</strong> (USA) handles the domain and delivers the pages. Transfers to the US rely on the EU-US Data Privacy Framework and standard contractual clauses. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+        <li><strong>Scaleway SAS</strong> (France) stores the files. See <a href="https://www.scaleway.com/en/privacy-policy/">Scaleway's privacy policy</a>.</li>
+      </ul>
+      <p>We don't use these logs to identify or track visitors, and we don't combine them with anything else. The legal basis is our legitimate interest in running a secure website (GDPR Article 6(1)(f)). Logs are kept for 30 days.</p>
+
+      <h2>Children</h2>
+      <p>Stad collects no personal data from anyone, including children.</p>
+
+      <h2>Your rights</h2>
+      <p>The app keeps no data about you anywhere but your phone, so there is nothing for us to access, correct or delete, and uninstalling Stad removes it. For the website logs, you can ask for access, erasure or restriction, or object to the processing, by writing to <a href="mailto:hello@stadapp.cc">hello@stadapp.cc</a>. You also have the right to complain to your data protection authority. In Ireland, that's the <a href="https://www.dataprotection.ie">Data Protection Commission</a>.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be posted here with a new date. The full history is public in Stad's <a href="https://github.com/kingcrowley/stadapp/commits/main/website/privacy/index.html">source code repository</a>.</p>
+
+      <h2>Contact</h2>
+      <p>Stad is free, open-source software (GPL-3.0) made in Ireland by Little Devil Development (<a href="https://lildevildev.com">lildevildev.com</a>). Questions: <a href="mailto:hello@stadapp.cc">hello@stadapp.cc</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Stad is Irish for "stop". Free and open source under GPL-3.0, made in Ireland by <a href="https://lildevildev.com">Little Devil Development</a>.</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="https://github.com/kingcrowley/stadapp">Source code</a></li>
+        <li><a href="mailto:hello@stadapp.cc">hello@stadapp.cc</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -15,7 +15,8 @@ import cc.stadapp.stad.R
 
 /**
  * The "Stad is locked, but blocking is off" notification. One fixed id, so a repeat replaces it.
- * Cancelled when the service connects and whenever Home is shown (Home carries the same warning).
+ * Cancelled when the service connects, whenever Home is shown (Home carries the same warning) and
+ * when a tag tap unlocks Stad.
  */
 object BlockingWarning {
     private const val CHANNEL_ID = "blocking_warnings"

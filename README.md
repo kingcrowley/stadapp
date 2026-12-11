@@ -9,7 +9,7 @@
 - 🛡️ **Private:** offline, no account, no analytics, no internet permission.
 - 🧩 **Open source:** GPL-3.0. Coming to Google Play and F-Droid.
 
-> **Status:** early development (Phase 0: Foundation). Not usable yet. See the [roadmap](docs/04_ROADMAP.md).
+> **Status:** early development. The core loop works on a phone (pick apps, tap a tag to lock and unlock, lock survives a restart, blocking history), but Stad isn't released yet. See the [roadmap](docs/04_ROADMAP.md).
 
 ## Building
 

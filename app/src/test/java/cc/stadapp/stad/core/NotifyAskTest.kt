@@ -26,4 +26,9 @@ class NotifyAskTest {
     fun backLeavesTheFlagUnsetAndIsNoAnswer() {
         assertEquals(Outcome.NoAnswer, NotifyAsk.outcome(granted = false, rationaleBefore = false, rationaleAfter = false))
     }
+
+    @Test
+    fun backAfterAnEarlierRefusalIsStillNoAnswer() {
+        assertEquals(Outcome.NoAnswer, NotifyAsk.outcome(granted = false, rationaleBefore = true, rationaleAfter = true))
+    }
 }

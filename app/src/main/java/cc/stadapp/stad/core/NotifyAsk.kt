@@ -4,7 +4,7 @@ package cc.stadapp.stad.core
  * What the answer to Android's notification permission dialog meant. Android reports Back (or a
  * tap outside the dialog) as "not granted", the same as Don't allow, so Stad tells them apart by
  * whether Android's "show rationale" flag changed: a refusal sets it, and a second refusal (which
- * makes the refusal permanent) clears it again from true.
+ * makes the refusal permanent) clears it again.
  */
 object NotifyAsk {
 
@@ -25,7 +25,8 @@ object NotifyAsk {
      */
     fun outcome(granted: Boolean, rationaleBefore: Boolean, rationaleAfter: Boolean): Outcome = when {
         granted -> Outcome.Granted
-        rationaleBefore || rationaleAfter -> Outcome.Refused
+        // A refusal always flips the flag; Back, or no dialog at all, leaves it as it was.
+        rationaleBefore != rationaleAfter -> Outcome.Refused
         else -> Outcome.NoAnswer
     }
 }

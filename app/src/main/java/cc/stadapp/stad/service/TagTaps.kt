@@ -48,6 +48,9 @@ object TagTaps {
             } catch (_: IOException) {
                 null
             }
+            // The boot warning says Stad is locked, so it must go (and a pending post must not land)
+            // once a tap unlocks. Home and the service cancel it too, but a tap opens neither.
+            if (outcome == TagOutcome.Unlock) BlockingWarning.cancel(app)
             val count = if (outcome == TagOutcome.Lock) {
                 BlockListRules.blockedCount(
                     DataStoreBlockListRepository(app.stadSettings).blockList.first(),

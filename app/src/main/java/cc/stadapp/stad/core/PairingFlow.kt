@@ -35,6 +35,20 @@ object PairingFlow {
 
     data class State(val step: Step = Step.Waiting, val error: Error? = null)
 
+    /** Ways the pairing dialog can be asked to close. */
+    enum class Close { Button, Back, OutsideTouch }
+
+    /**
+     * Whether the pairing dialog closes for [close]. A touch outside it never does: holding the
+     * phone to a tag easily brushes the screen, and closing then sent the check tap to the normal
+     * tap handler ("This tag isn't paired") before the tag was saved. Only a deliberate Cancel,
+     * Done or Back closes it.
+     */
+    fun closesOn(close: Close): Boolean = when (close) {
+        Close.Button, Close.Back -> true
+        Close.OutsideTouch -> false
+    }
+
     /**
      * A tag was tapped. [write] writes Stad's record and is only called on the first tap;
      * [verify] checks the record reads back intact (rewriting it if needed) on the second.

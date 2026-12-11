@@ -6,6 +6,7 @@ import cc.stadapp.stad.core.PairingFlow.Step
 import cc.stadapp.stad.core.PairingFlow.WriteOutcome
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PairingFlowTest {
@@ -90,5 +91,19 @@ class PairingFlowTest {
     @Test
     fun emptyUidIsAFailedRead() {
         assertEquals(State(Step.Waiting, Error.WriteFailed), tap(State(), uid = byteArrayOf()))
+    }
+
+    // Bug from the first phone test: holding the phone to the tag for the check tap brushed the
+    // screen outside the dialog, which closed it, so the check tap went to the normal tap handler
+    // and said "This tag isn't paired" without saving the tag.
+    @Test
+    fun touchOutsideTheDialogNeverEndsPairing() {
+        assertFalse(PairingFlow.closesOn(PairingFlow.Close.OutsideTouch))
+    }
+
+    @Test
+    fun cancelDoneAndBackStillClosePairing() {
+        assertTrue(PairingFlow.closesOn(PairingFlow.Close.Button))
+        assertTrue(PairingFlow.closesOn(PairingFlow.Close.Back))
     }
 }

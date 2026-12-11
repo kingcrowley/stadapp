@@ -2,7 +2,19 @@
 
 Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 
-## Slice 1.3 — NFC lock and unlock (PR #4, in review)
+## Slice 2.1 — Lock survives (PR #5, in review)
+
+- After a reboot, an update of Stad or the service reconnecting, a locked phone blocks again with no user action as long as Stad's Accessibility service is still on, including the app already on screen (if it's off, the lock survives but the user must turn it back on; see below): the service can't see what's in front until the next screen change, so while locked with apps listed and the foreground unknown it goes Home once (retrying every second if Android refuses). Cost: after an update while locked, the app that was open may go to the background once, even an unblocked one (not if a screen change shows Stad what's in front first).
+- When Stad is locked but its Accessibility service is off (a force-stop always turns it off), Home's service card turns into a red warning, "Stad is locked, but blocking is off", with **Turn on**. After a boot or update a notification says the same; tapping it opens Home. It's cancelled when the service connects, whenever Home is shown, and when a tag tap unlocks Stad.
+- Home asks for the notification permission on Android 13+ (Allow / Not now; "Not now" and a refusal are remembered). Back on Android's dialog isn't a refusal: the card stays, and its next Allow opens Stad's notification settings (`core/NotifyAsk`). Without it Home still warns.
+- `core/`: `ConnectCheck` (Home once on connect, checked on every stored change so a read error first reading as Unlocked still re-locks), `BlockingHealth` (`Ok` / `OffUnlocked` / `OffWhileLocked`), `BootCheck` (only `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED`).
+- `data/`: `NotifyPromptRepository` (`notify_prompt_dismissed`).
+- `service/`: `BootReceiver` (not exported; `goAsync`, lock read with a 5 s timeout that fails open), `BlockingWarning` (channel "Blocking warnings", one fixed id; a check that started before a cancel can't post afterwards), `ServiceStatus` (shared enabled-service check, now also used by tag taps and Home).
+- Manifest: `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS`, the receiver.
+- Not prevented yet: force-stop and turning the service off while locked (2.2).
+- **Unit tests:** 135 (+19: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `NotifyAskTest` 5, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
+
+## Slice 1.3 — NFC lock and unlock (PR #4, merged 2026-12-11)
 
 - Pair a tag from Home (two taps: write, then check), then tap it to lock and tap again to unlock, with Stad open or closed (if another app with a matching filter takes the tap, open Stad first). While Stad is open, other tags do nothing but say "That's not your Stad tag"; with Stad closed, tags without Stad's record never reach it. A buzz pattern and a toast confirm each tap. The block screen closes itself on unlock. The debug Lock / Unlock button stays, in debug builds only.
 - `core/`: `TagId` (UID → uppercase hex), `TagAction.decide`, `StadTagMime` (the tag's record type; a MIME record, since Android 16+ sends web-link tags to the browser path), `PairingCheck` (refuses random UIDs; second tap must match), `PairingFlow` (pairing steps and errors, tag I/O passed in), `TagFeedback` (message + haptic per outcome), `TapDebounce` (same tag within 1.5 s ignored, per tag).

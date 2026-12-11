@@ -11,6 +11,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - Home: tag card (pair / re-pair, disabled while locked with the lost-tag explanation), NFC off / missing card with a way to NFC settings, pairing dialog. `MainActivity` reads tags in reader mode while open.
 - Manifest: `NFC`, `VIBRATE`, NFC hardware required.
 - Phone-test fix: a touch outside the pairing dialog no longer closes it (`PairingFlow.closesOn`). Holding the phone to the tag brushed the screen, closing the dialog before the check tap, so the tag was never saved and taps said "This tag isn't paired".
+- The pairing box now says up front that pairing takes two taps, and labels them "Tap 1 of 2" and "Tap 2 of 2".
 - **Unit tests:** 116 (+51: `TagIdTest` 4, `TagActionTest` 5, `StadTagMimeTest` 3, `PairingCheckTest` 5, `PairingFlowTest` 14, `TagFeedbackTest` 7, `TapDebounceTest` 5, `TagRepositoryTest` 8).
 
 ## Slice 3.0 — Website (PR #8, merged 2026-12-02)

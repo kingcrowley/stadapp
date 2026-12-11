@@ -28,14 +28,15 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 
 ## Slice 1.3 — NFC lock and unlock (PR #4, in review)
 
-- Pair a tag from Home (two taps: write, then check), then tap it anywhere to lock and tap again to unlock. Other tags do nothing but say "That's not your Stad tag". A buzz pattern and a toast confirm each tap. The block screen closes itself on unlock. The debug Lock / Unlock button stays, in debug builds only.
+- Pair a tag from Home (two taps: write, then check), then tap it to lock and tap again to unlock, with Stad open or closed (if another app with a matching filter takes the tap, open Stad first). While Stad is open, other tags do nothing but say "That's not your Stad tag"; with Stad closed, tags without Stad's record never reach it. A buzz pattern and a toast confirm each tap. The block screen closes itself on unlock. The debug Lock / Unlock button stays, in debug builds only.
 - `core/`: `TagId` (UID → uppercase hex), `TagAction.decide`, `StadTagMime` (the tag's record type; a MIME record, since Android 16+ sends web-link tags to the browser path), `PairingCheck` (refuses random UIDs; second tap must match), `PairingFlow` (pairing steps and errors, tag I/O passed in), `TagFeedback` (message + haptic per outcome), `TapDebounce` (same tag within 1.5 s ignored, per tag).
 - `data/`: `TagRepository` (`paired_tag` key; `pair` refused while locked; `tap` decides and writes the lock in one edit, a failed write leaves the lock unchanged).
-- `service/`: `TagActivity` (translucent, exported only for the Stad MIME-type filter), `TagTaps`, `TagWriter` (Stad MIME record then AAR; formats blank tags; checks writable and size), `Haptics`. The blocking service ignores `TagActivity`.
+- `service/`: `TagActivity` (translucent and exported; its Stad MIME-type filter only limits which implicit intents match, and `TagTaps.idFromIntent` checks every intent it gets), `TagTaps`, `TagWriter` (Stad MIME record then AAR; formats blank tags; checks writable and size), `Haptics`. The blocking service ignores `TagActivity`.
 - Home: tag card (pair / re-pair, disabled while locked with the lost-tag explanation), NFC off / missing card with a way to NFC settings, pairing dialog. `MainActivity` reads tags in reader mode while open.
 - Manifest: `NFC`, `VIBRATE`, NFC hardware required.
 - Phone-test fix: a touch outside the pairing dialog no longer closes it (`PairingFlow.closesOn`). Holding the phone to the tag brushed the screen, closing the dialog before the check tap, so the tag was never saved and taps said "This tag isn't paired".
 - The pairing box now says up front that pairing takes two taps, and labels them "Tap 1 of 2" and "Tap 2 of 2".
+- After pairing, the box says to press Done before tapping to lock (a tap while it's still open goes to pairing and doesn't lock).
 - **Unit tests:** 116 (+51: `TagIdTest` 4, `TagActionTest` 5, `StadTagMimeTest` 3, `PairingCheckTest` 5, `PairingFlowTest` 14, `TagFeedbackTest` 7, `TapDebounceTest` 5, `TagRepositoryTest` 8).
 
 ## Slice 3.0 — Website (PR #8, merged 2026-12-02)

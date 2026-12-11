@@ -50,7 +50,8 @@ Per-slice detail lives in `docs/CHANGELOG.md`; this table is the index.
 | 1.1 — Block list | Merged | 35 | PR #2, `Phase1-Slice1-Complete` |
 | 1.2 — Blocking engine | Merged | 65 | PR #3, `Phase1-Slice2-Complete` |
 | 1.3 — NFC lock | Merged | 116 | PR #4, `Phase1-Slice3-Complete` |
-| 2.1 — Lock survives | In review | 135 | PR #5 |
+| 2.1 — Lock survives | Merged | 135 | PR #5, `Phase2-Slice1-Complete` |
+| 2.2 — Blocking history | In review | 167 | PR #6 |
 | 3.0 — Website (`website/`) | Merged | 65 (no app code) | PR #8 |
 
-**Next up:** Slice 1.3 is merged (PR #4). 2.1 (lock survives reboot, update and force-stop, PR #5) is in review. 2.1 spec: `docs/superpowers/specs/2026-11-20-slice2.1-lock-survives-design.md`; plan: `docs/superpowers/plans/2026-11-20-slice2.1-lock-survives.md`. Then 2.2 — close the escape routes (force-stop, uninstall, turning the service off while locked).
+**Next up:** Slice 1.3 is merged (PR #4). Slices 2.1 (PR #5) and 2.2 (blocking history, PR #6) are in review, waiting on phone tests with NFC tags. 2.2 replaced "close the escape routes" because Google Play forbids blocking uninstall or disabling (see the 2.2 spec, `docs/superpowers/specs/2026-11-21-slice2.2-escape-log-design.md`). Then 2.3 — sneaky look.

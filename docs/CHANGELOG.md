@@ -2,7 +2,7 @@
 
 Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 
-## Slice 2.4 — Tag invite (PR #7, in review)
+## Slice 2.4 — Tag invite (PR #7, merged)
 
 - So people in the same household can get Stad from the tag. Android phones without Stad already open the Play listing through the tag's Android Application Record (1.3; "not found" until Stad is published).
 - Tags gain a third, last record: a link to `https://stadapp.cc/tag` (`core/StadTagLink`). iPhones ignore AARs; they are expected to open this link in Safari after their NFC notification (Apple's docs say iOS uses the first URI record anywhere in the message; to be confirmed on a real iPhone before merge). Android acts only on the first record and the AAR, so taps work exactly as before, with no App Link or `assetlinks.json`. Stad never reads the link; only the tag's UID changes the lock.

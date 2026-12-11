@@ -11,7 +11,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - A tag with between 68 and 86 bytes of NDEF space now can't be paired; no common Type 2 chip is in that range (Ultralight 46, NTAG213 137).
 - **Unit tests:** 171 (+4: `StadTagLinkTest`).
 
-## Slice 2.2 — Blocking history (PR #6, in review)
+## Slice 2.2 — Blocking history (PR #6, merged)
 
 - Replaces the planned "close the escape routes": Google Play forbids an app blocking its own uninstall, its Accessibility switch or Force stop, so Stad stays easy to turn off and instead keeps an honest record. A strict F-Droid build that closes the routes is a later idea.
 - While locked, Stad records each time blocking was off: the Accessibility service turned off, or Stad force-stopped. Home shows "While locked, blocking was off N times in the last 7 days" and up to 5 entries ("Today 14:02 – 14:20 (18 min)"; "stopped some time after …" when the start is only estimated). **Clear history** only while unlocked. On the phone only.

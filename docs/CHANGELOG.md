@@ -12,19 +12,19 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - `service/`: the blocking service records its stop synchronously in `onUnbind` (setting-checked), its connect, and "last seen working" at most every 15 min while locked; `BootReceiver`, Home and tag taps note "found off"; `ForceStops` reads exit records.
 - The Accessibility disclosure gains: "If you turn it off while Stad is locked, Stad notes when, so you can see it later on this phone."
 - Review fixes: only exit records that are force-stops count (not a Recents removal, or an update below Android 14: `ForceStopRecord`); the tag tap, debug lock and found-off checks read the service state inside their edit (`BlockingProbe`); day labels by calendar date; Home's clock refreshes each minute; the card and Clear stay while older entries are stored.
-- **Unit tests:** 160 (+32: `EscapeTrackerTest` 16, `EscapeLogTest` 5, `ForceStopRecordTest` 4, `HistoryDaysTest` 3, `EscapeRepositoryTest` 4).
+- **Unit tests:** 162 (+32: `EscapeTrackerTest` 16, `EscapeLogTest` 5, `ForceStopRecordTest` 4, `HistoryDaysTest` 3, `EscapeRepositoryTest` 4).
 
 ## Slice 2.1 — Lock survives (PR #5, in review)
 
 - After a reboot, an update of Stad or the service reconnecting, a locked phone blocks again with no user action as long as Stad's Accessibility service is still on, including the app already on screen (if it's off, the lock survives but the user must turn it back on; see below): the service can't see what's in front until the next screen change, so while locked with apps listed and the foreground unknown it goes Home once (retrying every second if Android refuses). Cost: after an update while locked, the app that was open goes to the background once, even an unblocked one.
-- When Stad is locked but its Accessibility service is off (a force-stop always turns it off), Home's service card turns into a red warning, "Stad is locked, but blocking is off", with **Turn on**. After a boot or update a notification says the same; tapping it opens Home. It's cancelled when the service connects and whenever Home is shown.
+- When Stad is locked but its Accessibility service is off (a force-stop always turns it off), Home's service card turns into a red warning, "Stad is locked, but blocking is off", with **Turn on**. After a boot or update a notification says the same; tapping it opens Home. It's cancelled when the service connects, whenever Home is shown, and when a tag tap unlocks Stad.
 - Home asks for the notification permission on Android 13+ (Allow / Not now; "Not now" and a refusal are remembered). Without it Home still warns.
 - `core/`: `ConnectCheck` (Home once on connect, checked on every stored change so a read error first reading as Unlocked still re-locks), `BlockingHealth` (`Ok` / `OffUnlocked` / `OffWhileLocked`), `BootCheck` (only `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED`).
 - `data/`: `NotifyPromptRepository` (`notify_prompt_dismissed`).
 - `service/`: `BootReceiver` (not exported; `goAsync`, lock read with a 5 s timeout that fails open), `BlockingWarning` (channel "Blocking warnings", one fixed id; a check that started before a cancel can't post afterwards), `ServiceStatus` (shared enabled-service check, now also used by tag taps and Home).
 - Manifest: `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS`, the receiver.
 - Not prevented yet: force-stop and turning the service off while locked (2.2).
-- **Unit tests:** 128 (+14: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
+- **Unit tests:** 130 (+14: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
 
 ## Slice 1.3 — NFC lock and unlock (PR #4, in review)
 
@@ -34,7 +34,8 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - `service/`: `TagActivity` (translucent, exported only for the Stad MIME-type filter), `TagTaps`, `TagWriter` (Stad MIME record then AAR; formats blank tags; checks writable and size), `Haptics`. The blocking service ignores `TagActivity`.
 - Home: tag card (pair / re-pair, disabled while locked with the lost-tag explanation), NFC off / missing card with a way to NFC settings, pairing dialog. `MainActivity` reads tags in reader mode while open.
 - Manifest: `NFC`, `VIBRATE`, NFC hardware required.
-- **Unit tests:** 114 (+49: `TagIdTest` 4, `TagActionTest` 5, `StadTagMimeTest` 3, `PairingCheckTest` 5, `PairingFlowTest` 12, `TagFeedbackTest` 7, `TapDebounceTest` 5, `TagRepositoryTest` 8).
+- Phone-test fix: a touch outside the pairing dialog no longer closes it (`PairingFlow.closesOn`). Holding the phone to the tag brushed the screen, closing the dialog before the check tap, so the tag was never saved and taps said "This tag isn't paired".
+- **Unit tests:** 116 (+51: `TagIdTest` 4, `TagActionTest` 5, `StadTagMimeTest` 3, `PairingCheckTest` 5, `PairingFlowTest` 14, `TagFeedbackTest` 7, `TapDebounceTest` 5, `TagRepositoryTest` 8).
 
 ## Slice 3.0 — Website (PR #8, merged 2026-12-02)
 

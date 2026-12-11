@@ -93,6 +93,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        notifyAskUnanswered = savedInstanceState?.getBoolean(STATE_NOTIFY_UNANSWERED) ?: false
+        rationaleBeforeAsk = savedInstanceState?.getBoolean(STATE_RATIONALE_BEFORE) ?: false
         enableEdgeToEdge()
         setContent {
             StadTheme {
@@ -280,7 +282,16 @@ class MainActivity : ComponentActivity() {
         settingsUnavailable = !startFirst(Settings.ACTION_ACCESSIBILITY_SETTINGS, Settings.ACTION_SETTINGS)
     }
 
+    // Kept across rotation, so Allow after a Back still opens notification settings.
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_NOTIFY_UNANSWERED, notifyAskUnanswered)
+        outState.putBoolean(STATE_RATIONALE_BEFORE, rationaleBeforeAsk)
+    }
+
     private companion object {
+        const val STATE_NOTIFY_UNANSWERED = "notify_ask_unanswered"
+        const val STATE_RATIONALE_BEFORE = "notify_rationale_before"
         const val READER_FLAGS = NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or
             NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_NFC_V
     }

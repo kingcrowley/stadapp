@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import cc.stadapp.stad.core.NotifyAsk
 import cc.stadapp.stad.core.PairingFlow
 import cc.stadapp.stad.core.TagFeedback
 import cc.stadapp.stad.core.TagId
@@ -62,9 +63,21 @@ class MainActivity : ComponentActivity() {
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             notificationsAllowed = granted
-            // Refused: stop asking. Home still warns without it.
-            if (!granted) blockList.dismissNotifyPrompt()
+            val after = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+            when (NotifyAsk.outcome(granted, rationaleBeforeAsk, after)) {
+                // Refused: stop asking. Home still warns without it.
+                NotifyAsk.Outcome.Refused -> blockList.dismissNotifyPrompt()
+                // Back, or Android didn't show the dialog: keep the card. Its next Allow opens
+                // Stad's notification settings, which work whatever the dialog would do.
+                NotifyAsk.Outcome.NoAnswer -> notifyAskUnanswered = true
+                NotifyAsk.Outcome.Granted -> Unit
+            }
         }
+    // Android's "show rationale" flag before the last ask, to tell Back from Don't allow.
+    private var rationaleBeforeAsk = false
+    // The last ask came back with no answer: Allow now opens Stad's notification settings.
+    private var notifyAskUnanswered = false
 
     private val nfcAdapter: NfcAdapter? by lazy { NfcAdapter.getDefaultAdapter(this) }
     private var nfcStatus by mutableStateOf(NfcStatus.On)
@@ -178,9 +191,19 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun askNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (notifyAskUnanswered) {
+            val settings = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+            try {
+                startActivity(settings)
+                return
+            } catch (_: ActivityNotFoundException) {
+                // No such screen on this phone: ask again instead.
+            }
         }
+        rationaleBeforeAsk = shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     private fun readNfcStatus() {

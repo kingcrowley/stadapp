@@ -12,7 +12,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - `service/`: `BootReceiver` (not exported; `goAsync`, lock read with a 5 s timeout that fails open), `BlockingWarning` (channel "Blocking warnings", one fixed id; a check that started before a cancel can't post afterwards), `ServiceStatus` (shared enabled-service check, now also used by tag taps and Home).
 - Manifest: `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS`, the receiver.
 - Not prevented yet: force-stop and turning the service off while locked (2.2).
-- **Unit tests:** 130 (+14: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
+- **Unit tests:** 134 (+18: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `NotifyAskTest` 4, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
 
 ## Slice 1.3 — NFC lock and unlock (PR #4, merged 2026-12-11)
 

@@ -80,7 +80,9 @@
             Started by Android when a Stad tag is tapped anywhere. Invisible: it toggles the lock
             and closes. The filter must match the tag's first record (core/StadTagMime), including
             the DEFAULT category, or Android opens MainActivity without the tag instead. A MIME
-            record, not a web link: Android 16+ sends http(s) tags to ACTION_VIEW instead.
+            record, not a web link: Android 16+ sends http(s) tags to ACTION_VIEW instead. The tag's
+            last record is a link to stadapp.cc/tag for iPhones (core/StadTagLink); Android never
+            dispatches a record that isn't first, so no App Link or VIEW filter is needed.
             Exported by necessity; see TagActivity.
             TODO(target-sdk-37): Android 17 requires android:permission=
             "android.permission.DISPATCH_NFC_MESSAGE" here once targetSdk is 37 or higher.

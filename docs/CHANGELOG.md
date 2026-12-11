@@ -2,7 +2,16 @@
 
 Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 
-## Slice 2.2 — Blocking history (PR #6, in review)
+## Slice 2.4 — Tag invite (PR #7, in review)
+
+- So people in the same household can get Stad from the tag. Android phones without Stad already open the Play listing through the tag's Android Application Record (1.3; "not found" until Stad is published).
+- Tags gain a third, last record: a link to `https://stadapp.cc/tag` (`core/StadTagLink`). iPhones ignore AARs; they are expected to open this link in Safari after their NFC notification (Apple's docs say iOS uses the first URI record anywhere in the message; to be confirmed on a real iPhone before merge). Android acts only on the first record and the AAR, so taps work exactly as before, with no App Link or `assetlinks.json`. Stad never reads the link; only the tag's UID changes the lock.
+- Pairing's read-back check now requires the exact current message (`NdefMessage.equals`), so a tag paired before 2.4 is upgraded by re-pairing it. Old tags keep working without the link.
+- `website/tag/index.html`: what Stad is, that the tap did nothing, "Coming soon to Google Play", sharing a tag at home, iPhone note. Uses the site's stylesheet; no scripts or cookies. The privacy page's "NFC tags" section mentions the link. Upload pending: David uploads it by hand as the bucket key `tag`.
+- A tag with between 68 and 86 bytes of NDEF space now can't be paired; no common Type 2 chip is in that range (Ultralight 46, NTAG213 137).
+- **Unit tests:** 171 (+4: `StadTagLinkTest`).
+
+## Slice 2.2 — Blocking history (PR #6, merged)
 
 - Replaces the planned "close the escape routes": Google Play forbids an app blocking its own uninstall, its Accessibility switch or Force stop, so Stad stays easy to turn off and instead keeps an honest record. A strict F-Droid build that closes the routes is a later idea.
 - While locked, Stad records each time blocking was off: the Accessibility service turned off, or Stad force-stopped. Home shows "While locked, blocking was off N times in the last 7 days" and up to 5 entries ("Today 14:02 – 14:20 (18 min)"; "stopped some time after …" when the start is only estimated). **Clear history** only while unlocked. On the phone only.

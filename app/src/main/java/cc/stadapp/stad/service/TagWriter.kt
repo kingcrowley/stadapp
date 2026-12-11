@@ -7,13 +7,19 @@ import android.nfc.Tag
 import android.nfc.tech.Ndef
 import android.nfc.tech.NdefFormatable
 import cc.stadapp.stad.core.PairingFlow.WriteOutcome
+import cc.stadapp.stad.core.StadTagLink
 import cc.stadapp.stad.core.StadTagMime
 import java.io.IOException
 
 /**
- * Writes and checks Stad's record on a tag: a Stad MIME record first (Android dispatches on the
- * first record), then an Android Application Record so a tap starts Stad. Blocking I/O: call it from the
- * NFC reader thread, never the main thread.
+ * Writes and checks Stad's records on a tag, in this order:
+ * 1. a Stad MIME record (Android dispatches on the first record, see [StadTagMime]),
+ * 2. an Android Application Record, so a tap starts Stad, or opens its Play listing if Stad
+ *    isn't installed,
+ * 3. a link to [StadTagLink.URL] for phones that ignore AARs (iPhones). Last, so Android never
+ *    dispatches it; Stad never reads it.
+ *
+ * Blocking I/O: call it from the NFC reader thread, never the main thread.
  */
 object TagWriter {
 
@@ -25,6 +31,7 @@ object TagWriter {
             // One version byte, so a later format can be told apart.
             NdefRecord.createMime(StadTagMime.TYPE, byteArrayOf(FORMAT_VERSION)),
             NdefRecord.createApplicationRecord(PACKAGE),
+            NdefRecord.createUri(StadTagLink.URL),
         )
 
     fun write(tag: Tag): WriteOutcome {
@@ -70,19 +77,20 @@ object TagWriter {
     }
 
     /**
-     * True if the tag's record reads back intact. If not, rewrites it once and reads it back again,
-     * so a rewrite cut short by the tag moving can't be reported as success.
+     * True if the tag holds exactly the current message. If not (a partial write, or a tag
+     * written by an older Stad without the link), rewrites it once and reads it back again, so a
+     * rewrite cut short by the tag moving can't be reported as success.
      */
     fun verifyOrRewrite(tag: Tag): Boolean =
-        hasStadRecord(tag) || (write(tag) == WriteOutcome.Written && hasStadRecord(tag))
+        hasCurrentMessage(tag) || (write(tag) == WriteOutcome.Written && hasCurrentMessage(tag))
 
-    private fun hasStadRecord(tag: Tag): Boolean {
+    private fun hasCurrentMessage(tag: Tag): Boolean {
         val ndef = Ndef.get(tag) ?: return false
         return try {
             ndef.connect()
-            val records = ndef.ndefMessage?.records ?: return false
-            val expected = message.records
-            records.size >= 2 && records[0] == expected[0] && expected[1] in records
+            // NdefMessage.equals compares record by record (TNF, type, id, payload). Never
+            // compare the records arrays with ==: in Kotlin that's reference equality.
+            ndef.ndefMessage == message
         } catch (_: IOException) {
             false
         } catch (_: FormatException) {

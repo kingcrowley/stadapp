@@ -50,7 +50,7 @@ Per-slice detail lives in `docs/CHANGELOG.md`; this table is the index.
 | 1.1 — Block list | Merged | 35 | PR #2, `Phase1-Slice1-Complete` |
 | 1.2 — Blocking engine | Merged | 65 | PR #3, `Phase1-Slice2-Complete` |
 | 1.3 — NFC lock | Merged | 116 | PR #4, `Phase1-Slice3-Complete` |
-| 2.1 — Lock survives | In review | 135 | PR #5 |
+| 2.1 — Lock survives | Merged | 135 | PR #5, `Phase2-Slice1-Complete` |
 | 2.2 — Blocking history | In review | 167 | PR #6 |
 | 2.4 — Tag invite | In review | 171 | PR #7 |
 | 3.0 — Website (`website/`) | Merged | 65 (no app code) | PR #8 |

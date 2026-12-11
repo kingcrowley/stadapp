@@ -12,7 +12,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - `service/`: `BootReceiver` (not exported; `goAsync`, lock read with a 5 s timeout that fails open), `BlockingWarning` (channel "Blocking warnings", one fixed id; a check that started before a cancel can't post afterwards), `ServiceStatus` (shared enabled-service check, now also used by tag taps and Home).
 - Manifest: `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS`, the receiver.
 - Not prevented yet: force-stop and turning the service off while locked (2.2).
-- **Unit tests:** 128 (+14: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
+- **Unit tests:** 130 (+14: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
 
 ## Slice 1.3 — NFC lock and unlock (PR #4, in review)
 
@@ -22,7 +22,8 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - `service/`: `TagActivity` (translucent, exported only for the Stad MIME-type filter), `TagTaps`, `TagWriter` (Stad MIME record then AAR; formats blank tags; checks writable and size), `Haptics`. The blocking service ignores `TagActivity`.
 - Home: tag card (pair / re-pair, disabled while locked with the lost-tag explanation), NFC off / missing card with a way to NFC settings, pairing dialog. `MainActivity` reads tags in reader mode while open.
 - Manifest: `NFC`, `VIBRATE`, NFC hardware required.
-- **Unit tests:** 114 (+49: `TagIdTest` 4, `TagActionTest` 5, `StadTagMimeTest` 3, `PairingCheckTest` 5, `PairingFlowTest` 12, `TagFeedbackTest` 7, `TapDebounceTest` 5, `TagRepositoryTest` 8).
+- Phone-test fix: a touch outside the pairing dialog no longer closes it (`PairingFlow.closesOn`). Holding the phone to the tag brushed the screen, closing the dialog before the check tap, so the tag was never saved and taps said "This tag isn't paired".
+- **Unit tests:** 116 (+51: `TagIdTest` 4, `TagActionTest` 5, `StadTagMimeTest` 3, `PairingCheckTest` 5, `PairingFlowTest` 14, `TagFeedbackTest` 7, `TapDebounceTest` 5, `TagRepositoryTest` 8).
 
 ## Slice 3.0 — Website (PR #8, merged 2026-12-02)
 

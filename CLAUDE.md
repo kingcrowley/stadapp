@@ -50,8 +50,8 @@ Per-slice detail lives in `docs/CHANGELOG.md`; this table is the index.
 | 1.1 — Block list | Merged | 35 | PR #2, `Phase1-Slice1-Complete` |
 | 1.2 — Blocking engine | Merged | 65 | PR #3, `Phase1-Slice2-Complete` |
 | 1.3 — NFC lock | Merged | 116 | PR #4, `Phase1-Slice3-Complete` |
-| 2.1 — Lock survives | In review | 134 | PR #5 |
-| 2.2 — Blocking history | In review | 166 | PR #6 |
+| 2.1 — Lock survives | In review | 135 | PR #5 |
+| 2.2 — Blocking history | In review | 167 | PR #6 |
 | 3.0 — Website (`website/`) | Merged | 65 (no app code) | PR #8 |
 
 **Next up:** Slice 1.3 is merged (PR #4). Slices 2.1 (PR #5) and 2.2 (blocking history, PR #6) are in review, waiting on phone tests with NFC tags. 2.2 replaced "close the escape routes" because Google Play forbids blocking uninstall or disabling (see the 2.2 spec, `docs/superpowers/specs/2026-11-21-slice2.2-escape-log-design.md`). Then 2.3 — sneaky look.

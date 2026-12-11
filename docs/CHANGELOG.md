@@ -2,7 +2,7 @@
 
 Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 
-## Slice 2.4 — Tag invite (PR #7, in review)
+## Slice 2.4 — Tag invite (PR #7, merged 2026-12-11)
 
 - So people in the same household can get Stad from the tag. Android phones without Stad already open the Play listing through the tag's Android Application Record (1.3; "not found" until Stad is published).
 - Tags gain a third, last record: a link to `https://stadapp.cc/tag` (`core/StadTagLink`). iPhones ignore AARs; they are expected to open this link in Safari after their NFC notification (Apple's docs say iOS uses the first URI record anywhere in the message; to be confirmed on a real iPhone before merge). Android acts only on the first record and the AAR, so taps work exactly as before, with no App Link or `assetlinks.json`. Stad never reads the link; only the tag's UID changes the lock.
@@ -11,7 +11,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - A tag with between 68 and 86 bytes of NDEF space now can't be paired; no common Type 2 chip is in that range (Ultralight 46, NTAG213 137).
 - **Unit tests:** 171 (+4: `StadTagLinkTest`).
 
-## Slice 2.2 — Blocking history (PR #6, merged)
+## Slice 2.2 — Blocking history (PR #6, merged 2026-12-11)
 
 - Replaces the planned "close the escape routes": Google Play forbids an app blocking its own uninstall, its Accessibility switch or Force stop, so Stad stays easy to turn off and instead keeps an honest record. A strict F-Droid build that closes the routes is a later idea.
 - While locked, Stad records each time blocking was off: the Accessibility service turned off, or Stad force-stopped. Home shows "While locked, blocking was off N times in the last 7 days" and up to 5 entries ("Today 14:02 – 14:20 (18 min)"; "stopped some time after …" when the start is only estimated). **Clear history** only while unlocked. On the phone only.
@@ -23,7 +23,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - Review fixes: only exit records that are force-stops count (not a Recents removal, or an update below Android 14: `ForceStopRecord`); the tag tap, debug lock and found-off checks read the service state inside their edit (`BlockingProbe`); day labels by calendar date; Home's clock refreshes each minute; the card and Clear stay while older entries are stored.
 - **Unit tests:** 167 (+32: `EscapeTrackerTest` 16, `EscapeLogTest` 5, `ForceStopRecordTest` 4, `HistoryDaysTest` 3, `EscapeRepositoryTest` 4).
 
-## Slice 2.1 — Lock survives (PR #5, merged)
+## Slice 2.1 — Lock survives (PR #5, merged 2026-12-11)
 
 - After a reboot, an update of Stad or the service reconnecting, a locked phone blocks again with no user action as long as Stad's Accessibility service is still on, including the app already on screen (if it's off, the lock survives but the user must turn it back on; see below): the service can't see what's in front until the next screen change, so while locked with apps listed and the foreground unknown it goes Home once (retrying every second if Android refuses). Cost: after an update while locked, the app that was open may go to the background once, even an unblocked one (not if a screen change shows Stad what's in front first).
 - When Stad is locked but its Accessibility service is off (a force-stop always turns it off), Home's service card turns into a red warning, "Stad is locked, but blocking is off", with **Turn on**. After a boot or update a notification says the same; tapping it opens Home. It's cancelled when the service connects, whenever Home is shown, and when a tag tap unlocks Stad.

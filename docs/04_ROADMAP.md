@@ -27,21 +27,21 @@ Pick apps from the installed launchable apps; the selection persists (DataStore)
 AccessibilityService + block screen. A temporary debug-only "Lock now / Unlock" toggle drives `LockState` so blocking is testable **before tags arrive**.
 **Test:** lock with the debug toggle, open a blocked app, see the block screen; unlock, it opens normally.
 
-### 1.3 — NFC lock and unlock (in review)
+### 1.3 — NFC lock and unlock (merged, PR #4)
 Pair a tag by UID; tapping the paired tag toggles `LockState`; other tags are ignored. Debug toggle removed from release builds.
 **Milestone:** tap the tag → Instagram is blocked; tap again → it opens.
 
 ## Phase 2: Strict mode
 
-### 2.1 — Lock survives (in review)
+### 2.1 — Lock survives (merged, PR #5)
 Reboot and app update leave the lock in place. While Stad's Accessibility service stays on, blocking resumes by itself, and the app already on screen is covered too (the service goes Home once on connect while locked). If the service is off, the lock survives but blocking waits for the user to turn it back on. A force-stop always turns Stad's Accessibility service off; the saved lock survives, and Home (plus a notification after boot or update) says "Stad is locked, but blocking is off" with a way to turn it back on.
 **Milestone:** locked, reboot → Instagram is still blocked; force-stop → open Stad → red warning → Turn on → blocked again.
 
-### 2.2 — Blocking history (escape log)
+### 2.2 — Blocking history (escape log) (merged, PR #6)
 Google Play forbids apps blocking their own uninstall, the Accessibility switch or Force stop (Accessibility API and Malware policies; see the 2.2 spec). So the Play build stays easy to turn off, and instead records when blocking was off while locked and shows it on Home ("While locked, blocking was off 2 times in the last 7 days").
 **Milestone:** locked, turn the service off for a few minutes and back on → Home shows when and for how long.
 
-### 2.4 — Tag invite (in review, lands before 2.3)
+### 2.4 — Tag invite (merged, PR #7; iPhone check still to do)
 Tags also carry a link to `https://stadapp.cc/tag` as their last record, so an iPhone tap opens a page about Stad. Android phones without Stad already go to the Play listing through the tag's Android Application Record. Spec: `docs/superpowers/specs/2026-12-01-slice2.4-tag-invite-design.md`.
 **Milestone:** a freshly paired tag still locks and unlocks with no link prompt; an iPhone tap opens the Stad page.
 
@@ -50,7 +50,7 @@ Timed peek (default 5 min) with a cooldown (default 3 h), both configurable whil
 
 ## Phase 3: Release
 
-### 3.0 — Website
+### 3.0 — Website (merged, PR #8)
 stadapp.cc as a small static site in `website/`: home page, privacy policy, 404, shared CSS, self-hosted Overpass font, octagon logo. No JavaScript, no third-party requests. Hosting (Scaleway bucket behind Cloudflare) is set up by hand and also serves 2.4's `/tag`.
 
 ### 3.1 — Onboarding and policy

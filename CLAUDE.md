@@ -52,7 +52,7 @@ Per-slice detail lives in `docs/CHANGELOG.md`; this table is the index.
 | 1.3 — NFC lock | Merged | 116 | PR #4, `Phase1-Slice3-Complete` |
 | 2.1 — Lock survives | Merged | 135 | PR #5, `Phase2-Slice1-Complete` |
 | 2.2 — Blocking history | Merged | 167 | PR #6, `Phase2-Slice2-Complete` |
-| 2.4 — Tag invite | In review | 171 | PR #7 |
+| 2.4 — Tag invite | Merged | 171 | PR #7, `Phase2-Slice4-Complete` |
 | 3.0 — Website (`website/`) | Merged | 65 (no app code) | PR #8 |
 
-**Next up:** Slices 2.1 (PR #5) and 2.2 (blocking history, PR #6) are merged. 2.2 replaced "close the escape routes" because Google Play forbids blocking uninstall or disabling (see the 2.2 spec, `docs/superpowers/specs/2026-11-21-slice2.2-escape-log-design.md`). 2.4 (tag invite, PR #7) adds a `stadapp.cc/tag` link to tags for iPhones; it lands before 2.3. Then 2.3 — sneaky look.
+**Next up:** Slices 2.1, 2.2 and 2.4 are merged (PRs #5–#7). 2.4 still needs a real-iPhone check that the tag opens `stadapp.cc/tag`, and `website/tag/index.html` uploaded to the bucket as `tag`. Then 2.3 — sneaky look.

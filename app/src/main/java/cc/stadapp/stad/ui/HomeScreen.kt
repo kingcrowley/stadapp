@@ -26,6 +26,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import cc.stadapp.stad.R
 import cc.stadapp.stad.core.LockState
 import cc.stadapp.stad.core.PairingFlow
@@ -238,7 +239,12 @@ private fun PairingDialog(state: PairingFlow.State, onClose: () -> Unit) {
         }
     }
     AlertDialog(
+        // With outside touches off, this only fires for Back.
         onDismissRequest = onClose,
+        properties = DialogProperties(
+            dismissOnBackPress = PairingFlow.closesOn(PairingFlow.Close.Back),
+            dismissOnClickOutside = PairingFlow.closesOn(PairingFlow.Close.OutsideTouch),
+        ),
         title = { Text(stringResource(R.string.pairing_title)) },
         text = {
             Text(

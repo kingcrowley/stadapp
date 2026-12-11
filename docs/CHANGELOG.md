@@ -14,7 +14,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - Not prevented yet: force-stop and turning the service off while locked (2.2).
 - **Unit tests:** 130 (+14: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
 
-## Slice 1.3 — NFC lock and unlock (PR #4, in review)
+## Slice 1.3 — NFC lock and unlock (PR #4, merged 2026-12-11)
 
 - Pair a tag from Home (two taps: write, then check), then tap it to lock and tap again to unlock, with Stad open or closed (if another app with a matching filter takes the tap, open Stad first). While Stad is open, other tags do nothing but say "That's not your Stad tag"; with Stad closed, tags without Stad's record never reach it. A buzz pattern and a toast confirm each tap. The block screen closes itself on unlock. The debug Lock / Unlock button stays, in debug builds only.
 - `core/`: `TagId` (UID → uppercase hex), `TagAction.decide`, `StadTagMime` (the tag's record type; a MIME record, since Android 16+ sends web-link tags to the browser path), `PairingCheck` (refuses random UIDs; second tap must match), `PairingFlow` (pairing steps and errors, tag I/O passed in), `TagFeedback` (message + haptic per outcome), `TapDebounce` (same tag within 1.5 s ignored, per tag).

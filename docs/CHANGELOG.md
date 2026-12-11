@@ -12,7 +12,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - `service/`: the blocking service records its stop synchronously in `onUnbind` (setting-checked), its connect, and "last seen working" at most every 15 min while locked; `BootReceiver`, Home and tag taps note "found off"; `ForceStops` reads exit records.
 - The Accessibility disclosure gains: "If you turn it off while Stad is locked, Stad notes when, so you can see it later on this phone."
 - Review fixes: only exit records that are force-stops count (not a Recents removal, or an update below Android 14: `ForceStopRecord`); the tag tap, debug lock and found-off checks read the service state inside their edit (`BlockingProbe`); day labels by calendar date; Home's clock refreshes each minute; the card and Clear stay while older entries are stored.
-- **Unit tests:** 162 (+32: `EscapeTrackerTest` 16, `EscapeLogTest` 5, `ForceStopRecordTest` 4, `HistoryDaysTest` 3, `EscapeRepositoryTest` 4).
+- **Unit tests:** 166 (+32: `EscapeTrackerTest` 16, `EscapeLogTest` 5, `ForceStopRecordTest` 4, `HistoryDaysTest` 3, `EscapeRepositoryTest` 4).
 
 ## Slice 2.1 — Lock survives (PR #5, in review)
 
@@ -24,7 +24,7 @@ Per-slice detail. The index is the Current Status table in `CLAUDE.md`.
 - `service/`: `BootReceiver` (not exported; `goAsync`, lock read with a 5 s timeout that fails open), `BlockingWarning` (channel "Blocking warnings", one fixed id; a check that started before a cancel can't post afterwards), `ServiceStatus` (shared enabled-service check, now also used by tag taps and Home).
 - Manifest: `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS`, the receiver.
 - Not prevented yet: force-stop and turning the service off while locked (2.2).
-- **Unit tests:** 130 (+14: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
+- **Unit tests:** 134 (+18: `ConnectCheckTest` 7, `BlockingHealthTest` 3, `NotifyAskTest` 4, `BootCheckTest` 2, `NotifyPromptRepositoryTest` 2).
 
 ## Slice 1.3 — NFC lock and unlock (PR #4, merged 2026-12-11)
 

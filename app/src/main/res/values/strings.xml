@@ -90,8 +90,8 @@
 
     <!-- Pairing dialog -->
     <string name="pairing_title">Pair a tag</string>
-    <string name="pairing_first">Hold your tag to the back of the phone.</string>
-    <string name="pairing_confirm">Tag written. Tap it once more to check it.</string>
+    <string name="pairing_first">Pairing takes two taps.\n\nTap 1 of 2: hold your tag to the back of the phone.</string>
+    <string name="pairing_confirm">Tag written.\n\nTap 2 of 2: move the tag away, then tap it once more to check it.</string>
     <string name="pairing_saving">Saving…</string>
     <string name="pairing_done">Tag paired. Tap it anywhere to lock.</string>
     <string name="pairing_error_random">This tag changes its ID every time, so Stad can\'t use it. Try another tag.</string>

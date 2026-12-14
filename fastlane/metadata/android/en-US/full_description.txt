@@ -1,0 +1,29 @@
+Stad (Irish for "stop") puts your distracting apps behind a physical tag. Pick the apps that eat your time, tap your NFC tag to lock them, and tap the same tag again when you want them back.
+
+Leave the tag in the kitchen, at your desk or with a friend. If you want to scroll, you have to get up and go to it. That small step is usually enough to break the habit.
+
+HOW IT WORKS
+• Choose apps: tick the apps you want to block. Your phone app, messages, keyboard, Settings and emergency apps can never be blocked.
+• Pair a tag: hold any writable NFC sticker or card (NTAG213, NTAG215 or NTAG216) to the back of your phone twice.
+• Tap to lock: tap the tag and your chosen apps are blocked. Opening one shows a block screen and sends you home.
+• Tap to unlock: tap the same tag again. No other tag, and no button in the app, can unlock it.
+
+STRICT, BUT HONEST
+• No unlock button. Only your paired tag ends a lock.
+• The lock stays on after a restart or an app update.
+• Stad never hides how to turn it off. If blocking is turned off while you're locked, Stad notes when, so you can see it later on this phone.
+• Share a tag at home: anyone who taps it with a phone that doesn't have Stad is shown where to get it.
+
+PRIVATE BY DESIGN
+• No account, no ads, no analytics, no tracking.
+• Stad has no internet permission. Everything stays on your phone.
+• Free and open source under the GPL-3.0 licence.
+
+ACCESSIBILITY SERVICE
+Stad uses Android's Accessibility Service to see which app is on screen, so it can cover the apps you chose to block while you're locked. It only looks at which app and screen are open (the app's package name and screen name), never what is on them. Nothing is stored or sent anywhere. Stad asks for your consent before you turn it on, and you can turn it off at any time in your phone's settings.
+
+WHAT YOU NEED
+• An Android phone with NFC.
+• One writable NFC tag. Cheap NTAG215 stickers work well.
+
+Made by Little Devil Development. Website and privacy policy: https://stadapp.cc

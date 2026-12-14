@@ -27,10 +27,13 @@ App blockers may use an AccessibilityService, but it is a restricted use:
 
 ## Store listing and accounts
 
+The full listing checklist, with the text and graphics, is `docs/07_PLAY_LISTING.md`.
+
+
 - **Privacy policy URL** required: host at `https://stadapp.cc/privacy` (Scaleway bucket behind Cloudflare). Plain statement: no data collected or shared.
 - **Data safety form:** "No data collected", "No data shared".
-- **Target API level:** must meet Play's current target-SDK requirement at upload time (currently targeting 36).
-- **New personal developer accounts** must run a **closed test with at least 12 testers opted in for 14 continuous days** before applying for production. Recruit testers during Phase 2.
+- **Target API level:** must meet Play's current target-SDK requirement at upload time. Since 31 Aug 2026 that is API 36 for new apps and updates; Stad targets 36.
+- **Closed test rule:** only *personal* developer accounts created after 13 Nov 2023 must run a closed test with 12 testers for 14 days. Stad publishes from Little Devil Development's **organisation** account, so it doesn't apply; an internal test track is still the first step.
 - **Name:** "Stad: NFC App Blocker". Avoid other products' names in the listing or keywords.
 
 ## F-Droid

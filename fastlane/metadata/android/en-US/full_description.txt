@@ -4,7 +4,7 @@ Leave the tag in the kitchen, at your desk or with a friend. If you want to scro
 
 HOW IT WORKS
 • Choose apps: tick the apps you want to block. Your phone app, messages, keyboard, Settings and emergency apps can never be blocked.
-• Pair a tag: hold an NTAG213, NTAG215 or NTAG216 sticker or card to the back of your phone twice.
+• Pair a tag: hold an NTAG213, NTAG215 or NTAG216 sticker or card to the back of your phone twice. Use a tag just for Stad: pairing replaces anything already stored on it.
 • Tap to lock: tap the tag and your chosen apps are blocked. Opening one shows a block screen and sends you home.
 • Tap to unlock: tap the same tag again. No other tag, and no button in the app, can unlock it.
 

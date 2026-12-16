@@ -4,14 +4,14 @@ Leave the tag in the kitchen, at your desk or with a friend. If you want to scro
 
 HOW IT WORKS
 • Choose apps: tick the apps you want to block. Your phone app, messages, keyboard, Settings and emergency apps can never be blocked.
-• Pair a tag: hold any writable NFC sticker or card (NTAG213, NTAG215 or NTAG216) to the back of your phone twice.
+• Pair a tag: hold an NTAG213, NTAG215 or NTAG216 sticker or card to the back of your phone twice.
 • Tap to lock: tap the tag and your chosen apps are blocked. Opening one shows a block screen and sends you home.
 • Tap to unlock: tap the same tag again. No other tag, and no button in the app, can unlock it.
 
 STRICT, BUT HONEST
 • No unlock button. Only your paired tag ends a lock.
 • The lock stays on after a restart or an app update.
-• Stad never hides how to turn it off. If blocking is turned off while you're locked, Stad notes when, so you can see it later on this phone.
+• Stad never hides how to turn it off. If blocking is off for more than a few seconds while you're locked, Stad notes when, so you can see it later on this phone.
 • Share a tag at home: anyone who taps it with a phone that doesn't have Stad is shown where to get it.
 
 PRIVATE BY DESIGN
@@ -24,6 +24,6 @@ Stad uses Android's Accessibility Service to see which app is on screen, so it c
 
 WHAT YOU NEED
 • An Android phone with NFC.
-• One writable NFC tag. Cheap NTAG215 stickers work well.
+• One NTAG213, NTAG215 or NTAG216 NFC tag. Cheap NTAG215 stickers work well.
 
 Made by Little Devil Development. Website and privacy policy: https://stadapp.cc

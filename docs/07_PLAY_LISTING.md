@@ -13,7 +13,7 @@ The listing text and graphics live in `fastlane/metadata/android/en-US/`, the la
 | Full description | 4,000 max; no keyword stuffing, no other products' names | `full_description.txt` (~2,000) | Ready, David to read |
 | App icon | 512 × 512 32-bit PNG with alpha, ≤ 1 MB; full square, Play rounds the corners itself | `images/icon.png` | Ready |
 | Feature graphic | 1024 × 500 JPEG or 24-bit PNG, no alpha; keep key elements central; no device frames or store badges; alt text ≤ 140 characters | `images/featureGraphic.png`. Alt text: "Stad's black stop-octagon logo with NFC waves on yellow, next to the words Stad, Tap to stop." | Ready |
-| Phone screenshots | 2–8, PNG/JPEG, 9:16 portrait, each side 320–3,840 px, long side ≤ 2.3 × short side; captions ≤ 20% of the image | **To take on David's phone from a release build**: 1. Home, unlocked, "3 apps blocked"; 2. App picker with ticks; 3. Pairing box ("Tap 1 of 2"); 4. Home, locked; 5. Block screen ("Instagram is blocked by Stad"). Save into `images/phoneScreenshots/` as `1.png`… | To do |
+| Phone screenshots | 2–8, JPEG or 24-bit PNG with **no alpha**, ≤ 8 MB each, 9:16 portrait, each side 320–3,840 px, long side ≤ 2.3 × short side; captions ≤ 20% of the image | **To take on David's phone from a release build**: 1. Home, unlocked, "3 apps blocked"; 2. App picker with ticks; 3. Pairing box ("Tap 1 of 2"); 4. Home, locked; 5. Block screen ("Instagram is blocked by Stad"). Save into `images/phoneScreenshots/` as `1.png`… | To do |
 | Tablet / Chromebook screenshots | Only if Stad is offered on them | Skip: NFC hardware is required, so few tablets qualify | — |
 | Preview video | Optional (YouTube, public or unlisted, no ads) | Skip for the listing; the Accessibility video below is separate | — |
 | Category | One category plus tags | **Productivity** (tags: focus, digital wellbeing) | Choose in Console |
@@ -45,8 +45,8 @@ Stad is **not** an accessibility tool (and must never set `isAccessibilityTool`)
 3. **A video link** (YouTube unlisted) that shows, in order:
    - opening Stad and reaching the disclosure (Home › **Turn on**);
    - the **whole** disclosure text, scrolling slowly if needed;
+   - the **non-consent** flow first: **No thanks**, then bring the disclosure back by tapping **Turn on** again (once the service is on, Home hides **Turn on**, so this must come before consent);
    - the consent flow: **Agree** → Android's Accessibility settings → turning Stad on;
-   - the **non-consent** flow: **No thanks**, and how to bring the disclosure back (tap **Turn on** again);
    - the core feature: tap the tag to lock, open a blocked app, block screen, tap to unlock. Add captions saying what's happening.
    - From 2.1 also mention that Stad may return to the home screen once when blocking restarts while locked.
 
